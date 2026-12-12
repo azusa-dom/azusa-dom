@@ -27,15 +27,9 @@
 
 <br/>
 
-<h3 align="center">(⊙ˍ⊙)　数据面板</h3>
-
+<h3 align="center">(๑•̀ㅂ•́)و✧　在做的东西</h3>
 <p align="center">
-  <img width="49%" src="https://github-readme-stats.vercel.app/api?username=azusa-dom&show_icons=true&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&ring_color=F48FB1&hide_border=true&border_radius=12&custom_title=Zoya%20%E7%9A%84%E6%89%93%E5%B7%A5%E8%AE%B0%E5%BD%95" />
-  <img width="49%" src="https://streak-stats.demolab.com?user=azusa-dom&hide_border=true&background=FFF5F9&ring=F48FB1&fire=F48FB1&currStreakNum=D96A94&sideNums=D96A94&currStreakLabel=D96A94&sideLabels=8A5A6E&dates=B08597&border_radius=12" />
-</p>
-<p align="center">
-  <a href="https://github.com/azusa-dom/zoyaplot"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=azusa-dom&repo=zoyaplot&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&ring_color=F48FB1&hide_border=true&border_radius=12&card_width=495" /></a>
-  <img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=azusa-dom&layout=compact&langs_count=6&card_width=495&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&ring_color=F48FB1&hide_border=true&border_radius=12" />
+  <a href="https://github.com/azusa-dom/zoyaplot"><img width="60%" src="https://github-readme-stats.vercel.app/api/pin/?username=azusa-dom&repo=zoyaplot&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&hide_border=true&border_radius=12&description_lines_count=2" /></a>
 </p>
 
 <br/>
@@ -43,7 +37,7 @@
 <h3 align="center">(・∀・)　小蛇在吃我的贡献格子</h3>
 
 <p align="center">
-  <img width="98%" src="https://raw.githubusercontent.com/azusa-dom/azusa-dom/output/snake-pink.svg" alt="snake" />
+  <img width="60%" src="https://raw.githubusercontent.com/azusa-dom/azusa-dom/output/snake-pink.svg" alt="snake" />
 </p>
 
 <br/>
