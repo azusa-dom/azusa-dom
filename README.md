@@ -16,7 +16,7 @@
 <h3 align="center">(｀・ω・´)ゞ　关于我</h3>
 
 <p align="center">
-  <b>Zoya</b> · 有交流障碍，独立克服中<br/>
+  <b>Zoya</b> · 请和我打字沟通，讨厌说话讨厌说话讨厌说话<br/>
   PhD student @ <b>University of Manchester</b> · MSc @ <b>UCL</b> · ex full-stack dev<br/>
   <sub>cine cardiac MRI · myocardial motion · regional strain · validation</sub>
 </p>
