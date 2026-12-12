@@ -1,0 +1,74 @@
+name: Profile widgets
+on:
+  schedule: [{cron: "0 6 * * *"}]
+  workflow_dispatch:
+  push: {branches: [main]}
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Metrics · general
+        if: ${{ success() || failure() }}
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics.general.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_branch: output
+          base: header, activity, community, repositories
+          config_timezone: Europe/London
+          config_order: base.header, isocalendar, languages, habits, base.activity, base.community, base.repositories
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          plugin_languages: yes
+          plugin_languages_sections: most-used, recently-used
+          plugin_languages_details: percentage
+          plugin_languages_limit: 6
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_habits_from: 200
+          plugin_habits_trim: yes
+      - name: Metrics · achievements
+        if: ${{ success() || failure() }}
+        uses: lowlighter/metrics@latest
+        with:
+          filename: metrics.achievements.svg
+          token: ${{ secrets.METRICS_TOKEN }}
+          committer_branch: output
+          base: ""
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+          plugin_fortune: yes
+      - name: 3D contributions
+        if: ${{ success() || failure() }}
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+      - name: Snake
+        if: ${{ success() || failure() }}
+        uses: Platane/snk@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
+      - name: Pac-Man
+        if: ${{ success() || failure() }}
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+      - name: Publish to output branch
+        if: ${{ success() || failure() }}
+        run: |
+          mkdir -p dist && cp -r profile-3d-contrib dist/ 2>/dev/null || true
+          cp pacman-contribution-graph*.svg dist/ 2>/dev/null || true
+          cd dist
+          git init -q -b output
+          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
+          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          git fetch -q origin output && git checkout -q origin/output -- . 2>/dev/null || true
+          cp -r ../dist/* . 2>/dev/null || true
+          git add -A && git commit -qm "update widgets" && git push -q origin HEAD:output || echo nothing
