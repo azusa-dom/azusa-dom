@@ -7,7 +7,6 @@
 
 <p align="center">
   <a href="https://azusa-dom.github.io/zoyahuo-site/"><img src="https://img.shields.io/badge/Website-zoyahuo--site-F9B8D0?style=for-the-badge&labelColor=FFF0F5&color=F9B8D0" /></a>
-  <a href="https://orcid.org/0009-0003-1090-8784"><img src="https://img.shields.io/badge/ORCID-0009--0003--1090--8784-F9B8D0?style=for-the-badge&logo=orcid&logoColor=white&labelColor=FFF0F5&color=F9B8D0" /></a>
   <a href="https://github.com/azusa-dom/zoyaplot"><img src="https://img.shields.io/badge/zoyaplot-figures_in_mm-F9B8D0?style=for-the-badge&labelColor=FFF0F5&color=F9B8D0" /></a>
 </p>
 
