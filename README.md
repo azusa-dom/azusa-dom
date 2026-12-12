@@ -53,9 +53,6 @@ zoya = {
 <p align="center">
   <img src="https://streak-stats.demolab.com?user=azusa-dom&hide_border=true&background=FFF5F9&ring=F48FB1&fire=F48FB1&currStreakNum=D96A94&sideNums=D96A94&currStreakLabel=D96A94&sideLabels=8A5A6E&dates=B08597&stroke=F9B8D0&border_radius=12" />
 </p>
-<p align="center">
-  <img width="100%" src="https://github-readme-activity-graph.vercel.app/graph?username=azusa-dom&bg_color=FFF5F9&color=D96A94&line=F48FB1&point=D96A94&area=true&area_color=FFD6E7&hide_border=true&radius=12" />
-</p>
 
 ## (・∀・) 小蛇在吃我的贡献格子
 
