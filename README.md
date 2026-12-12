@@ -1,5 +1,5 @@
 <!-- header -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:FFF0F5,50:FFD6E7,100:F9B8D0&height=200&section=header&text=Zoya&fontSize=56&fontColor=D96A94&animation=fadeIn&fontAlignY=36&desc=%E6%9C%89%E4%BA%A4%E6%B5%81%E9%9A%9C%E7%A2%8D%20%C2%B7%20%E7%8B%AC%E7%AB%8B%E5%85%8B%E6%9C%8D%E4%B8%AD%20(%EF%BD%A1%EF%BD%A5%CF%89%EF%BD%A5%EF%BD%A1)&descSize=20&descAlignY=58" />
+<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:FFF0F5,50:FFD6E7,100:F9B8D0&height=200&section=header&text=%E4%BD%A0%E5%A5%BD%E6%88%91%E6%98%AF%20Zoya&fontSize=48&fontColor=D96A94&animation=fadeIn&fontAlignY=36&desc=%E4%B8%8D%E6%98%AF%20Soya%20%E5%95%A6%20%C2%B7%20%E6%9C%89%E4%BA%A4%E6%B5%81%E9%9A%9C%E7%A2%8D%20%C2%B7%20%E7%8B%AC%E7%AB%8B%E5%85%8B%E6%9C%8D%E4%B8%AD%20%28%EF%BD%A1%EF%BD%A5%CF%89%EF%BD%A5%EF%BD%A1%29&descSize=20&descAlignY=58" />
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=2600&pause=900&color=F48FB1&center=true&vCenter=true&width=620&lines=Hi%2C+I'm+Zoya+(%EF%BD%80%E3%83%BB%CF%89%E3%83%BB%C2%B4)%E3%82%9E;PhD+student+%40+University+of+Manchester;Teaching+hearts+to+explain+their+strain+%E2%99%A1;Plots+in+mm%2C+not+in+vibes+%E2%94%90(%EF%BF%A3%E3%83%98%EF%BF%A3)%E2%94%8C;Currently%3A+fighting+Reviewer+2+%E2%9A%94" alt="typing" />
@@ -16,8 +16,8 @@
 <h3 align="center">(｀・ω・´)ゞ　关于我</h3>
 
 <p align="center">
-  <b>Zoya</b> · 请和我打字沟通，讨厌说话讨厌说话讨厌说话<br/>
-  PhD student @ <b>University of Manchester</b> · MSc @ <b>UCL</b> · ex full-stack dev<br/>
+  Zoya · 请和我打字沟通，讨厌说话讨厌说话讨厌说话<br/>
+  PhD student @ University of Manchester · MSc @ UCL · ex full-stack dev<br/>
   <sub>cine cardiac MRI · myocardial motion · regional strain · validation</sub>
 </p>
 
