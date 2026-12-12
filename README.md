@@ -34,7 +34,7 @@
 
 <h3 align="center">(๑•̀ㅂ•́)و✧　在做的东西</h3>
 <p align="center">
-  <a href="https://github.com/azusa-dom/zoyaplot"><img width="60%" src="https://github-readme-stats.vercel.app/api/pin/?username=azusa-dom&repo=zoyaplot&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&hide_border=true&border_radius=12&description_lines_count=2" /></a>
+  <a href="https://github.com/azusa-dom/zoyaplot"><img width="42%" src="https://github-readme-stats.vercel.app/api/pin/?username=azusa-dom&repo=zoyaplot&bg_color=FFF5F9&title_color=D96A94&text_color=8A5A6E&icon_color=F48FB1&hide_border=true&border_radius=12&description_lines_count=2" /></a>
 </p>
 
 <br/>
@@ -49,7 +49,7 @@
 
 <p align="center">
   <sub>你是第几位访客 (๑•̀ㅂ•́)و✧</sub><br/>
-  <img src="https://count.getloli.com/@azusa-dom?name=azusa-dom&theme=gelbooru&padding=6&offset=0&align=center&scale=1&pixelated=1&darkmode=auto" alt="moe counter" />
+  <img src="https://count.moeyy.cn/get/@azusa-dom?theme=gelbooru&padding=6&offset=0&align=center&scale=1&pixelated=1&darkmode=auto" alt="moe counter" />
 </p>
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:F9B8D0,50:FFD6E7,100:FFF0F5&height=110&section=footer" />
