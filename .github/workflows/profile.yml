@@ -9,67 +9,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Metrics · general
-        if: ${{ success() || failure() }}
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics.general.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_branch: output
-          base: header, activity, community, repositories
-          config_timezone: Europe/London
-          config_order: base.header, isocalendar, languages, habits, base.activity, base.community, base.repositories
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_languages: yes
-          plugin_languages_sections: most-used, recently-used
-          plugin_languages_details: percentage
-          plugin_languages_limit: 6
-          plugin_habits: yes
-          plugin_habits_charts: yes
-          plugin_habits_from: 200
-          plugin_habits_trim: yes
-      - name: Metrics · achievements
-        if: ${{ success() || failure() }}
-        uses: lowlighter/metrics@latest
-        with:
-          filename: metrics.achievements.svg
-          token: ${{ secrets.METRICS_TOKEN }}
-          committer_branch: output
-          base: ""
-          plugin_achievements: yes
-          plugin_achievements_display: compact
-          plugin_achievements_threshold: B
-          plugin_fortune: yes
-      - name: 3D contributions
-        if: ${{ success() || failure() }}
-        uses: yoshi389111/github-profile-3d-contrib@latest
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          USERNAME: ${{ github.repository_owner }}
-      - name: Snake
-        if: ${{ success() || failure() }}
-        uses: Platane/snk@v3
+      - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg
-            dist/snake-dark.svg?palette=github-dark
-      - name: Pac-Man
-        if: ${{ success() || failure() }}
-        uses: abozanona/pacman-contribution-graph@main
+            dist/snake-pink.svg?color_snake=#E26D9A&color_dots=#FDF0F5,#FFD6E7,#FBB6CE,#F48FB1,#E26D9A
+      - uses: crazy-max/ghaction-github-pages@v4
         with:
-          github_user_name: ${{ github.repository_owner }}
-      - name: Publish to output branch
-        if: ${{ success() || failure() }}
-        run: |
-          mkdir -p out
-          cp -r dist/* out/ 2>/dev/null || true
-          cp -r profile-3d-contrib out/ 2>/dev/null || true
-          cp pacman-contribution-graph*.svg out/ 2>/dev/null || true
-          git config user.name github-actions
-          git config user.email github-actions@users.noreply.github.com
-          git fetch -q origin output || true
-          git worktree add -q ../pub origin/output 2>/dev/null || (git worktree add -q --detach ../pub && cd ../pub && git checkout -q --orphan tmp && git rm -rqf .)
-          cp -r out/* ../pub/
-          cd ../pub && git add -A && (git commit -qm "update widgets" && git push -q origin HEAD:output) || echo "nothing to publish"
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
