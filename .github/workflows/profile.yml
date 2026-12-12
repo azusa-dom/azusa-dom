@@ -63,12 +63,13 @@ jobs:
       - name: Publish to output branch
         if: ${{ success() || failure() }}
         run: |
-          mkdir -p dist && cp -r profile-3d-contrib dist/ 2>/dev/null || true
-          cp pacman-contribution-graph*.svg dist/ 2>/dev/null || true
-          cd dist
-          git init -q -b output
-          git config user.name github-actions && git config user.email github-actions@users.noreply.github.com
-          git remote add origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
-          git fetch -q origin output && git checkout -q origin/output -- . 2>/dev/null || true
-          cp -r ../dist/* . 2>/dev/null || true
-          git add -A && git commit -qm "update widgets" && git push -q origin HEAD:output || echo nothing
+          mkdir -p out
+          cp -r dist/* out/ 2>/dev/null || true
+          cp -r profile-3d-contrib out/ 2>/dev/null || true
+          cp pacman-contribution-graph*.svg out/ 2>/dev/null || true
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git fetch -q origin output || true
+          git worktree add -q ../pub origin/output 2>/dev/null || (git worktree add -q --detach ../pub && cd ../pub && git checkout -q --orphan tmp && git rm -rqf .)
+          cp -r out/* ../pub/
+          cd ../pub && git add -A && (git commit -qm "update widgets" && git push -q origin HEAD:output) || echo "nothing to publish"
