@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="300" viewBox="0 0 720 300">
+<style>
+.m{font-family:'SFMono-Regular',Menlo,Consolas,'PingFang SC','Noto Sans CJK SC',monospace;font-size:15px}
+.p{fill:#E26D9A;font-weight:700}.k{fill:#D96A94}.t{fill:#8A5A6E}.c{fill:#B98AA0}
+.l{}
+.l1{animation-delay:.2s}.l2{animation-delay:.6s}.l3{animation-delay:1s}.l4{animation-delay:1.4s}.l5{animation-delay:1.8s}.l6{animation-delay:2.2s}.l7{animation-delay:2.6s}
+@keyframes in{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.cur{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}
+</style>
+<rect x="1" y="1" width="718" height="298" rx="14" fill="#FFF5F9" stroke="#FFD6E7" stroke-width="2"/>
+<path d="M1 15a14 14 0 0 1 14-14h690a14 14 0 0 1 14 14v23H1z" fill="#FFE4EE"/>
+<circle cx="24" cy="20" r="6" fill="#F48FB1"/><circle cx="44" cy="20" r="6" fill="#F9B8D0"/><circle cx="64" cy="20" r="6" fill="#FFD6E7"/>
+<text x="360" y="25" text-anchor="middle" class="m c" font-size="13">zoya@manchester: ~</text>
+<g class="m">
+<text x="28" y="72" class="l l1"><tspan class="p">❯</tspan><tspan class="t"> whoami</tspan></text>
+<text x="28" y="100" class="l l2 k">Zoya · PhD student @ University of Manchester (AI4BioImaging)</text>
+<text x="28" y="128" class="l l3"><tspan class="c">prev</tspan><tspan class="t" x="92">MSc @ UCL · ex full-stack dev</tspan></text>
+<text x="28" y="156" class="l l4"><tspan class="c">topic</tspan><tspan class="t" x="92">cine cardiac MRI → myocardial motion → regional strain</tspan></text>
+<text x="28" y="184" class="l l5"><tspan class="c">todo</tspan><tspan class="t" x="92">让 strain 的每个数字都说得清自己是怎么来的</tspan></text>
+<text x="28" y="212" class="l l6"><tspan class="c">note</tspan><tspan class="t" x="92">请和我打字沟通，讨厌说话讨厌说话讨厌说话 (｡･ω･｡)</tspan></text>
+<text x="28" y="252" class="l l7"><tspan class="p">❯</tspan><tspan class="t"> </tspan><tspan class="cur" fill="#E26D9A">▍</tspan></text>
+</g>
+</svg>

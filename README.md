@@ -15,13 +15,19 @@
 <h3 align="center">(｀・ω・´)ゞ　关于我</h3>
 
 <p align="center">
-  Zoya · 请和我打字沟通，讨厌说话讨厌说话讨厌说话<br/>
-  PhD student @ University of Manchester · MSc @ UCL · ex full-stack dev<br/>
-  <sub>cine cardiac MRI · myocardial motion · regional strain · validation</sub>
+  <img width="60%" src="./assets/whoami.svg" alt="whoami" />
+</p>
+
+<br/>
+
+<h3 align="center">(・ω・)ノ　研究在干嘛</h3>
+
+<p align="center">
+  <img width="60%" src="./assets/pipeline.svg" alt="research pipeline" />
 </p>
 
 <p align="center">
-  <sub><i>Images supply observations, an estimator infers correspondence,<br/>and a strain value depends on its measurement definition —<br/>so validation has to match the claim it supports.</i></sub>
+  <img src="https://img.shields.io/badge/Python-FFF0F5?style=flat-square&logo=python&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/PyTorch-FFF0F5?style=flat-square&logo=pytorch&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/NumPy-FFF0F5?style=flat-square&logo=numpy&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/matplotlib-FFF0F5?style=flat-square&logo=plotly&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/TypeScript-FFF0F5?style=flat-square&logo=typescript&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/React-FFF0F5?style=flat-square&logo=react&logoColor=E26D9A&labelColor=FFF0F5" /> <img src="https://img.shields.io/badge/Inkscape-FFF0F5?style=flat-square&logo=inkscape&logoColor=E26D9A&labelColor=FFF0F5" />
 </p>
 
 <br/>

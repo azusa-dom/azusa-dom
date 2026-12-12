@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="210" viewBox="0 0 720 210">
+<style>
+.f{font-family:-apple-system,'Segoe UI',Helvetica,Arial,'PingFang SC','Noto Sans CJK SC',sans-serif}
+.h{font-size:15px;font-weight:700;fill:#D96A94}.s{font-size:12px;fill:#8A5A6E}.n{font-size:11px;fill:#B98AA0;font-weight:700;letter-spacing:1px}
+.flow{stroke-dasharray:4 6;animation:d 1.2s linear infinite}@keyframes d{to{stroke-dashoffset:-20}}
+.pulse{animation:p 2.4s ease-in-out infinite}@keyframes p{50%{opacity:.35}}
+</style>
+<rect x="1" y="1" width="718" height="208" rx="14" fill="#FFF5F9" stroke="#FFD6E7" stroke-width="2"/>
+<g class="f">
+<text x="360" y="34" text-anchor="middle" class="n">WHAT I WORK ON</text>
+<g transform="translate(24,56)"><rect width="150" height="96" rx="10" fill="#FFF0F5" stroke="#F9B8D0" stroke-width="1.5"/>
+<text x="75" y="24" text-anchor="middle" class="n">01</text><text x="75" y="50" text-anchor="middle" class="h">cine MRI</text><text x="75" y="72" text-anchor="middle" class="s">图像只给观测</text></g>
+<g transform="translate(198,56)"><rect width="150" height="96" rx="10" fill="#FFF0F5" stroke="#F9B8D0" stroke-width="1.5"/>
+<text x="75" y="24" text-anchor="middle" class="n">02</text><text x="75" y="50" text-anchor="middle" class="h">estimator</text><text x="75" y="72" text-anchor="middle" class="s">推断对应关系</text></g>
+<g transform="translate(372,56)"><rect width="150" height="96" rx="10" fill="#FFF0F5" stroke="#F9B8D0" stroke-width="1.5"/>
+<text x="75" y="24" text-anchor="middle" class="n">03</text><text x="75" y="50" text-anchor="middle" class="h">strain</text><text x="75" y="72" text-anchor="middle" class="s">取决于测量定义</text></g>
+<g transform="translate(546,56)"><rect width="150" height="96" rx="10" fill="#FFD6E7" stroke="#F48FB1" stroke-width="1.5"/>
+<text x="75" y="24" text-anchor="middle" class="n">04</text><text x="75" y="50" text-anchor="middle" class="h">validation</text><text x="75" y="72" text-anchor="middle" class="s">要和结论相匹配</text>
+<circle cx="138" cy="12" r="4" fill="#E26D9A" class="pulse"/></g>
+<g stroke="#E26D9A" stroke-width="2" fill="none"><path class="flow" d="M176 104H196"/><path class="flow" d="M350 104H370"/><path class="flow" d="M524 104H544"/></g>
+<text x="360" y="184" text-anchor="middle" class="s">so validation has to match the claim it supports ♡</text>
+</g>
+</svg>
