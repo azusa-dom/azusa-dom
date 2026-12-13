@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 96" role="img" aria-label="谢谢来看">
+<style>
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}
+.en{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+.hv{font-family:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
+.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+.p{fill:#FF7CA2}.k{fill:#000000}
+.s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(.4) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.s{animation:none}}
+</style>
+<defs><path id="st" d="M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"/></defs>
+<rect width="340" height="96" class="k"/>
+<rect x="340" width="860" height="96" class="p"/>
+<g transform="translate(84 48) scale(2.6)"><use href="#st" class="s  p"/></g><g transform="translate(170 48) scale(1.6)"><use href="#st" class="s d1 p"/></g><g transform="translate(256 48) scale(2.6)"><use href="#st" class="s d2 p"/></g>
+<text x="384" y="62" font-size="38" class="zh k">谢谢来看</text>
+<text x="1156" y="56" font-size="18" text-anchor="end" letter-spacing="4" class="en k">THANKS FOR STOPPING BY</text>
+</svg>

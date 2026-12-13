@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" role="img" aria-label="zoyaplot: scientific figure toolkit, open the repository">
+<style>
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}
+.en{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+.hv{font-family:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
+.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+.p{fill:#FF7CA2}.k{fill:#000000}
+.s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(.4) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.s{animation:none}}
+</style>
+<defs><path id="st" d="M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"/></defs>
+<rect width="860" height="250" class="k"/>
+<rect x="860" width="340" height="250" class="p"/>
+<text x="56" y="62" font-size="18" letter-spacing="3" class="mo p">NOW BUILDING</text>
+<text x="52" y="156" font-size="72" class="zh p">科研作图工具包</text>
+<text x="58" y="204" font-size="20" letter-spacing="5" class="en p">ZOYAPLOT · SCIENTIFIC FIGURE TOOLKIT</text>
+<g transform="translate(790 70) scale(3.4)"><use href="#st" class="s  p"/></g><g transform="translate(742 112) scale(1.5)"><use href="#st" class="s d2 p"/></g>
+<text x="900" y="96" font-size="24" letter-spacing="2" class="en k">PLOTS IN MM,</text>
+<text x="900" y="128" font-size="24" letter-spacing="2" class="en k">NOT IN VIBES</text>
+<path d="M902 196h86m-28-24 28 24-28 24" stroke="#000000" stroke-width="9" fill="none" stroke-linecap="square"/>
+<text x="1156" y="208" font-size="18" text-anchor="end" letter-spacing="3" class="mo k">OPEN REPO</text>
+<g transform="translate(1140 62) scale(2.6)"><use href="#st" class="s d1 k"/></g>
+</svg>

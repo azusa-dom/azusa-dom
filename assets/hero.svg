@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="你好，我是 Zoya. Zoya Huo, PhD student, University of Manchester">
+<style>
+.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}
+.en{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+.hv{font-family:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
+.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
+.p{fill:#FF7CA2}.k{fill:#000000}
+.s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
+@keyframes tw{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(.4) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.s{animation:none}}
+</style>
+<defs><path id="st" d="M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"/></defs>
+<rect width="820" height="420" class="p"/>
+<rect x="820" width="380" height="420" class="k"/>
+<text x="44" y="56" font-size="18" class="mo k">#FF7CA2</text>
+<text x="44" y="80" font-size="18" class="mo k">RGB 255,124,162</text>
+<text x="52" y="258" font-size="84" class="zh k">你好，我是 Zoya</text>
+<text x="58" y="312" font-size="22" letter-spacing="6" class="en k">ZOYA HUO · NOT SOYA</text>
+<g transform="translate(716 96) scale(5.2)"><use href="#st" class="s  k"/></g><g transform="translate(648 48) scale(1.9)"><use href="#st" class="s d1 k"/></g><g transform="translate(768 356) scale(2.6)"><use href="#st" class="s d2 k"/></g>
+<text x="1156" y="56" font-size="18" text-anchor="end" class="mo p">#000000</text>
+<text x="1156" y="80" font-size="18" text-anchor="end" class="mo p">RGB 0,0,0</text>
+<text x="856" y="258" font-size="118" class="hv p">PhD</text>
+<text x="862" y="300" font-size="22" letter-spacing="6" class="en p">STUDENT</text>
+<text x="862" y="350" font-size="27" class="en p">University of</text>
+<text x="862" y="384" font-size="27" class="en p">Manchester</text>
+<g transform="translate(1126 340) scale(3.2)"><use href="#st" class="s d3 p"/></g><g transform="translate(1074 292) scale(1.5)"><use href="#st" class="s d1 p"/></g>
+</svg>
