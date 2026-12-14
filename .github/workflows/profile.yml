@@ -8,13 +8,71 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
     steps:
+      - uses: actions/checkout@v4
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-light.svg?color_snake=#000000&color_dots=#F3F3F3,#FFD8E3,#FFB9CD,#FF9BB8,#FF7CA2
             dist/snake-dark.svg?color_snake=#FFFFFF&color_dots=#1C1C1C,#5C2D3B,#8F4559,#C56080,#FF7CA2
+      - name: Neofetch card
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python3 scripts/neofetch.py dist/neofetch.svg
+      - name: 3D contribution calendar
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/3d-contrib.json
+      - name: Collect 3D calendar
+        continue-on-error: true
+        run: mkdir -p dist && cp profile-3d-contrib/*.svg dist/
+      - name: Pixel stats card
+        continue-on-error: true
+        uses: LuciNyan/pixel-profile/action@main
+        with:
+          outputs: |
+            dist/pixel-stats?username=${{ github.repository_owner }}&background=%23000000&color=%23FF7CA2
+      - name: Pac-Man contribution graph
+        continue-on-error: true
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+      - name: Space shooter
+        continue-on-error: true
+        uses: czl9707/gh-space-shooter@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-path: dist/space-shooter.gif
+          no-commit: true
+      - name: Metrics infographic
+        if: env.METRICS_TOKEN != ''
+        continue-on-error: true
+        uses: lowlighter/metrics@latest
+        with:
+          token: ${{ secrets.METRICS_TOKEN }}
+          filename: metrics.svg
+          output_action: none
+          config_timezone: Europe/London
+          base: activity, community, repositories
+          plugin_languages: yes
+          plugin_habits: yes
+          plugin_habits_charts: yes
+          plugin_achievements: yes
+          plugin_lines: yes
+          plugin_followup: yes
+      - name: Collect metrics
+        if: env.METRICS_TOKEN != ''
+        continue-on-error: true
+        run: sudo cp /metrics_renders/* dist/
+      - run: ls -la dist
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
