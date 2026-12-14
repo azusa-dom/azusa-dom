@@ -24,7 +24,7 @@
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/azusa-dom/azusa-dom/output/3d-contrib-dark.svg" />
     <img width="100%" src="https://raw.githubusercontent.com/azusa-dom/azusa-dom/output/3d-contrib-light.svg" alt="3D contribution calendar" />
   </picture>
-  <img width="100%" src="https://raw.githubusercontent.com/azusa-dom/azusa-dom/output/pixel-stats.png" alt="pixel-style GitHub stats" />
+  <img width="100%" src="https://pixel-profile.vercel.app/api/github-stats?username=azusa-dom&background=%23000000&color=%23FF7CA2" alt="pixel-style GitHub stats" />
   <img width="100%" src="https://streak-stats.demolab.com/?user=azusa-dom&card_width=800&border_radius=14&background=000000&border=FF7CA2&stroke=FF7CA2&ring=FF7CA2&fire=FF7CA2&currStreakNum=FFFFFF&sideNums=FFFFFF&currStreakLabel=FF7CA2&sideLabels=FF7CA2&dates=BDBDBD" alt="contribution streak" />
 </p>
 
