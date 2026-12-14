@@ -8,8 +8,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    env:
-      METRICS_TOKEN: ${{ secrets.METRICS_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: Platane/snk@v3
@@ -41,6 +39,11 @@ jobs:
         uses: abozanona/pacman-contribution-graph@main
         with:
           github_user_name: ${{ github.repository_owner }}
+      - name: Recolor Pac-Man to the profile palette
+        continue-on-error: true
+        run: |
+          sed -i -e 's/#9be9a8/#FFD8E3/Ig' -e 's/#40c463/#FFB9CD/Ig' -e 's/#30a14e/#FF9BB8/Ig' -e 's/#216e39/#FF7CA2/Ig' -e 's/#ebedf0/#F3F3F3/Ig' dist/pacman-contribution-graph.svg
+          sed -i -e 's/#0e4429/#5C2D3B/Ig' -e 's/#006d32/#8F4559/Ig' -e 's/#26a641/#C56080/Ig' -e 's/#39d353/#FF7CA2/Ig' -e 's/#161b22/#1C1C1C/Ig' -e 's/#0d1117/#000000/Ig' dist/pacman-contribution-graph-dark.svg
       - name: Space shooter
         continue-on-error: true
         uses: czl9707/gh-space-shooter@main
@@ -48,23 +51,6 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           output-path: dist/space-shooter.gif
           no-commit: true
-      - name: Metrics infographic
-        if: env.METRICS_TOKEN != ''
-        continue-on-error: true
-        uses: lowlighter/metrics@latest
-        with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics.svg
-          output_action: none
-          config_timezone: Europe/London
-          base: activity, community, repositories
-          plugin_languages: yes
-          plugin_lines: yes
-          plugin_followup: yes
-      - name: Collect metrics
-        if: env.METRICS_TOKEN != ''
-        continue-on-error: true
-        run: sudo cp /metrics_renders/* dist/ && sudo chown -R "$(id -u):$(id -g)" dist
       - run: ls -la dist
       - uses: crazy-max/ghaction-github-pages@v4
         with:
