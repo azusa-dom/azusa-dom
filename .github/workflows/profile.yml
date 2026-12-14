@@ -9,12 +9,49 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
       - uses: Platane/snk@v3
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-light.svg?color_snake=#000000&color_dots=#F3F3F3,#FFD8E3,#FFB9CD,#FF9BB8,#FF7CA2
             dist/snake-dark.svg?color_snake=#FFFFFF&color_dots=#1C1C1C,#5C2D3B,#8F4559,#C56080,#FF7CA2
+      - name: Make dist writable
+        run: sudo chown -R "$(id -u):$(id -g)" dist
+      - name: Neofetch card
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python3 scripts/neofetch.py dist/neofetch.svg
+      - name: 3D contribution calendar
+        continue-on-error: true
+        uses: yoshi389111/github-profile-3d-contrib@latest
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          USERNAME: ${{ github.repository_owner }}
+          SETTING_JSON: .github/3d-contrib.json
+      - name: Collect 3D calendar
+        continue-on-error: true
+        run: mkdir -p dist && cp profile-3d-contrib/*.svg dist/
+      - name: Pac-Man contribution graph
+        continue-on-error: true
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: ${{ github.repository_owner }}
+      - name: Recolor Pac-Man to the profile palette
+        continue-on-error: true
+        run: |
+          sed -i -e 's/#9be9a8/#FFD8E3/Ig' -e 's/#40c463/#FFB9CD/Ig' -e 's/#30a14e/#FF9BB8/Ig' -e 's/#216e39/#FF7CA2/Ig' -e 's/#ebedf0/#F3F3F3/Ig' dist/pacman-contribution-graph.svg
+          sed -i -e 's/#0e4429/#5C2D3B/Ig' -e 's/#006d32/#8F4559/Ig' -e 's/#26a641/#C56080/Ig' -e 's/#39d353/#FF7CA2/Ig' -e 's/#161b22/#1C1C1C/Ig' -e 's/#0d1117/#000000/Ig' dist/pacman-contribution-graph-dark.svg
+      - name: Space shooter
+        continue-on-error: true
+        uses: czl9707/gh-space-shooter@main
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          output-path: dist/space-shooter.gif
+          no-commit: true
+      - run: ls -la dist
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
