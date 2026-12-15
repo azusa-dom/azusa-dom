@@ -65,21 +65,28 @@ def graphql(login, token):
     return data["data"]["user"]
 
 
-def lines_of_code(repos):
-    added = removed = 0
+def repo_stats(repos):
+    stats = {"added": 0, "removed": 0, "commits": 0, "hours": [0] * 24, "weekdays": [0] * 7}
     with tempfile.TemporaryDirectory() as tmp:
         for repo in repos:
             dest = os.path.join(tmp, repo["name"])
             if subprocess.run(["git", "clone", "--quiet", repo["url"], dest], capture_output=True).returncode:
                 continue
-            log = subprocess.run(["git", "-C", dest, "log", "--numstat", "--pretty=tformat:"],
-                                 capture_output=True, text=True, errors="replace").stdout
+            log = subprocess.run(
+                ["git", "-C", dest, "log", "--no-merges", "--numstat", "--date=format:%H %u", "--pretty=tformat:@%ad"],
+                capture_output=True, text=True, errors="replace").stdout
             for row in log.splitlines():
+                if row.startswith("@"):
+                    hour, dow = row[1:].split()
+                    stats["commits"] += 1
+                    stats["hours"][int(hour)] += 1
+                    stats["weekdays"][int(dow) - 1] += 1
+                    continue
                 parts = row.split("\t")
                 if len(parts) == 3 and parts[0].isdigit() and parts[1].isdigit():
-                    added += int(parts[0])
-                    removed += int(parts[1])
-    return added, removed
+                    stats["added"] += int(parts[0])
+                    stats["removed"] += int(parts[1])
+    return stats
 
 
 def uptime(created_at):
@@ -114,7 +121,7 @@ def heading(out, x, y, zh, en, zh_fill, en_fill):
     out.append(text(x + width + 14, y - 2, escape(en), 15, "mo", en_fill, ' letter-spacing="1"'))
 
 
-def render(login, user, loc):
+def render(login, user, stats):
     repos = user["repositories"]
     cal = user["contributionsCollection"]["contributionCalendar"]
     weeks = cal["weeks"][-52:]
@@ -139,16 +146,27 @@ def render(login, user, loc):
         ("Repos", "%d public" % repos["totalCount"]),
         ("Stars", "{:,}".format(stars)),
         ("Followers", "{:,}".format(user["followers"]["totalCount"])),
-        ("Commits", "{:,} this year".format(commits)),
-        ("Lines", "{:,} ( +{:,} / -{:,} )".format(loc[0] - loc[1], loc[0], loc[1])),
+        ("Commits", "{:,} in the past year".format(commits)),
+        ("Lines", "{:,} ( +{:,} / -{:,} )".format(stats["added"] - stats["removed"], stats["added"], stats["removed"])),
         ("Uptime", uptime(user["createdAt"])),
     ]
     card_h = 80 + len(rows) * 29 + 36
     out.append('<rect x="51.5" y="%s" width="1097" height="%s" fill="none" stroke="%s" stroke-width="3"/>' % (top + 1.5, card_h - 3, PINK))
     art_y = top + card_h / 2 - 52
     for i, line in enumerate(ART):
-        out.append(text(92, art_y + i * 21, line, 17, "mo", PINK, ' xml:space="preserve"'))
-    out.append(text(92, art_y + 5 * 21 + 26, '$ neofetch<tspan fill="%s" class="bl"> ▮</tspan>' % PINK, 18, "mo", WHITE))
+        col = 0
+        while col < len(line):
+            if line[col] != "█":
+                col += 1
+                continue
+            run = col
+            while run < len(line) and line[run] == "█":
+                run += 1
+            out.append('<rect x="%.1f" y="%.1f" width="%.1f" height="17" fill="%s"/>'
+                       % (92 + col * 10.3, art_y - 14 + i * 21, (run - col) * 10.3, PINK))
+            col = run
+    out.append(text(92, art_y + 5 * 21 + 26, "$ neofetch", 18, "mo", WHITE))
+    out.append('<rect x="212" y="%.1f" width="10" height="19" fill="%s" class="bl"/>' % (art_y + 5 * 21 + 11, PINK))
     out.append(text(520, top + 50, "zoya@" + escape(login), 20, "mo", PINK))
     out.append('<rect x="520" y="%s" width="588" height="3" fill="%s"/>' % (top + 62, PINK))
     for i, (key, value) in enumerate(rows):
@@ -170,8 +188,8 @@ def render(login, user, loc):
                 if d["weekday"] != dow:
                     continue
                 n = d["contributionCount"]
-                h = 13 + round(88 * n / peak)
-                x = 62 + wi * 19.4 + dow * 9
+                h = 13 + round(96 * (n / peak) ** 0.5)
+                x = 72 + wi * 19.4 + dow * 9
                 foot = base + dow * 17
                 out.append('<rect x="%.1f" y="%.1f" width="13" height="%d" fill="%s"/>' % (x, foot - h, h, LEVELS[GH_LEVEL.get(d["contributionLevel"], 0)]))
                 out.append('<rect x="%.1f" y="%.1f" width="13" height="4" fill="%s"/>' % (x, foot - h, PALE if n else "#5C2D3B"))
@@ -179,9 +197,28 @@ def render(login, user, loc):
     out.append('<rect x="50" y="%d" width="1100" height="3" fill="%s"/>' % (y, PINK))
     y += 44
 
+    # ---- habits band -------------------------------------------------------
+    band = 286
+    out.append('<rect x="0" y="%d" width="1200" height="%d" fill="%s"/>' % (y, band, PINK))
+    heading(out, 50, y + 62, "提交习惯", "COMMIT HABITS", INK, INK)
+    out.append(text(1150, y + 60, "%s commits · public repos" % format(stats["commits"], ","), 15, "mo", INK, ' text-anchor="end"'))
+    floor = y + 222
+    top_hour = max(stats["hours"] + [1])
+    for hr, n in enumerate(stats["hours"]):
+        h = 4 + round(108 * n / top_hour)
+        out.append('<rect x="%d" y="%d" width="20" height="%d" fill="%s"/>' % (50 + hr * 27, floor - h, h, INK))
+    for hr in (0, 6, 12, 18, 23):
+        out.append(text(60 + hr * 27, floor + 26, "%02d" % hr, 15, "mo", INK, ' text-anchor="middle"'))
+    top_dow = max(stats["weekdays"] + [1])
+    for i, n in enumerate(stats["weekdays"]):
+        h = 4 + round(108 * n / top_dow)
+        out.append('<rect x="%d" y="%d" width="40" height="%d" fill="%s"/>' % (772 + i * 54, floor - h, h, INK))
+        out.append(text(792 + i * 54, floor + 26, ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")[i], 15, "mo", INK, ' text-anchor="middle"'))
+    y += band
+
     # ---- row A: arcade | pixel stats ---------------------------------------
     row_a = 404
-    out.append('<rect x="600" y="%d" width="600" height="%d" fill="%s"/>' % (y, row_a, PINK))
+    out.append('<rect x="600" y="%d" width="600" height="%d" fill="%s"/>' % (y - 1, row_a + 1, PINK))
     heading(out, 50, y + 62, "贡献格子小游戏", "ARCADE ×3", PINK, GREY)
     week_totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"][-24:]]
     top_week = max(week_totals + [1])
@@ -240,7 +277,7 @@ def render(login, user, loc):
     top_day = max(last + [1])
     pts = " ".join("%.1f,%.1f" % (52 + i * (500 / 30), y + 318 - 96 * c / top_day) for i, c in enumerate(last))
     out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' % (pts, INK))
-    out.append(text(554, y + 346, "LAST 31 DAYS", 13, "mo", INK, ' text-anchor="end" letter-spacing="1"'))
+    out.append(text(554, y + 346, "LAST 31 DAYS", 15, "mo", INK, ' text-anchor="end" letter-spacing="1"'))
 
     heading(out, 640, y + 62, "技术栈与语言占比", "STACK", PINK, GREY)
     tx, ty = 640, y + 92
@@ -257,7 +294,7 @@ def render(login, user, loc):
             sizes[e["node"]["name"]] = sizes.get(e["node"]["name"], 0) + e["size"]
     total = sum(sizes.values()) or 1
     ly = ty + 76
-    out.append(text(640, ly, "LANGUAGES", 13, "mo", PINK, ' letter-spacing="1"'))
+    out.append(text(640, ly, "LANGUAGES", 15, "mo", PINK, ' letter-spacing="1"'))
     for name, size in sorted(sizes.items(), key=lambda kv: -kv[1])[:3]:
         ly += 28
         share = size / total
@@ -268,7 +305,7 @@ def render(login, user, loc):
     ranked = sorted(repos["nodes"], key=lambda r: -r["stargazerCount"])
     if ranked and ly + 36 + 28 <= y + row_b - 26:
         ly += 36
-        out.append(text(640, ly, "PUBLIC REPOS", 13, "mo", PINK, ' letter-spacing="1"'))
+        out.append(text(640, ly, "PUBLIC REPOS", 15, "mo", PINK, ' letter-spacing="1"'))
         for r in ranked:
             if ly + 28 > y + row_b - 26:
                 break
@@ -279,8 +316,8 @@ def render(login, user, loc):
     y += row_b
 
     # ---- footer strip ------------------------------------------------------
-    out.append(text(50, y + 40, "updated %s UTC · drawn by scripts/dashboard.py" % today, 13, "mo", GREY, ' letter-spacing="1"'))
-    out.append(text(1150, y + 40, "#FF7CA2 / #000000", 13, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
+    out.append(text(50, y + 40, "updated %s UTC · drawn by scripts/dashboard.py" % today, 15, "mo", GREY, ' letter-spacing="1"'))
+    out.append(text(1150, y + 40, "#FF7CA2 / #000000", 15, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
     height = y + 68
 
     head = [
@@ -306,10 +343,10 @@ def main():
     target = sys.argv[1] if len(sys.argv) > 1 else "dist/dashboard.svg"
     login = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("GH_USER", "azusa-dom")
     user = graphql(login, os.environ["GH_TOKEN"])
-    loc = lines_of_code(user["repositories"]["nodes"])
+    stats = repo_stats(user["repositories"]["nodes"])
     os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
     with open(target, "w", encoding="utf-8") as fh:
-        fh.write(render(login, user, loc))
+        fh.write(render(login, user, stats))
     print("wrote", target)
 
 
