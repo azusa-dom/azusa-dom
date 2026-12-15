@@ -10,20 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Platane/snk@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/snake-light.svg?color_snake=#000000&color_dots=#F3F3F3,#FFD8E3,#FFB9CD,#FF9BB8,#FF7CA2
-            dist/snake-dark.svg?color_snake=#FFFFFF&color_dots=#1C1C1C,#5C2D3B,#8F4559,#C56080,#FF7CA2
-      - name: Make dist writable
-        run: sudo chown -R "$(id -u):$(id -g)" dist
       - name: Dashboard
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
-        run: python3 scripts/dashboard.py dist/dashboard.svg
-      - run: ls -la dist
+        run: mkdir -p dist && python3 scripts/dashboard.py dist/dashboard.svg
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
