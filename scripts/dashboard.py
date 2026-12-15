@@ -17,6 +17,7 @@ PINK, INK, PALE, WHITE, GREY = "#FF7CA2", "#000000", "#FFD6E7", "#FFFFFF", "#BDB
 LEVELS = ["#3A1C25", "#7A3B4E", "#C25F7C", "#FF7CA2"]
 GH_LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 3}
 W = 1200
+GAP = 64
 STACK = ["py", "latex", "pytorch", "git", "linux", "bash", "obsidian", "ai"]
 ART = [
     "███████  ██████  ██    ██  █████ ",
@@ -65,7 +66,7 @@ WHOAMI = """<rect width="1200" height="400" class="p"/>
 <rect x="1024.7" y="260" width="121.3" height="88" class="p3"/><text x="1038" y="332" font-size="15" class="mo k">#F9B8D0</text>
 """ + star(922, 134, 2.4, "k") + star(1112, 134, 2.4, "d2 p")
 
-BUILDING = """<rect x="860" y="-1" width="340" height="251" class="p"/>
+BUILDING = """<rect x="860" width="340" height="250" class="p"/>
 <text x="56" y="62" font-size="18" letter-spacing="3" class="mo p">NOW BUILDING</text>
 <text x="52" y="156" font-size="72" class="zh p">科研作图工具包</text>
 <text x="58" y="204" font-size="20" letter-spacing="5" class="en p">ZOYAPLOT · SCIENTIFIC FIGURE TOOLKIT</text>
@@ -212,12 +213,6 @@ def text(x, y, body, size, cls, fill, extra=""):
     return '<text x="%s" y="%s" font-size="%s" class="%s" fill="%s"%s>%s</text>' % (x, y, size, cls, fill, extra, body)
 
 
-def heading(out, x, y, zh, en, zh_fill, en_fill):
-    width = sum(30 if ord(ch) > 0x2E7F else 18 for ch in zh)
-    out.append(text(x, y, escape(zh), 30, "zh", zh_fill))
-    out.append(text(x + width + 14, y - 2, escape(en), 15, "mo", en_fill, ' letter-spacing="1"'))
-
-
 def render(login, user, stats):
     repos = user["repositories"]
     cal = user["contributionsCollection"]["contributionCalendar"]
@@ -230,18 +225,16 @@ def render(login, user, stats):
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     out = []
 
-    # ---- intro: hero, ticker, typing line, whoami, now building --------------
+    # ---- intro: hero, ticker, typing line, whoami ----------------------------
     out.append(block(0, HERO))
-    out.append(block(348, ticker()))
-    out.append(block(402, typing()))
-    out.append(block(466, WHOAMI))
-    out.append(block(866, BUILDING))
+    out.append(block(358, ticker()))
+    out.append(block(412, typing()))
+    y = 512
+    out.append(block(y, WHOAMI))
+    y += 400 + GAP
 
     # ---- neofetch ----------------------------------------------------------
-    y = 1116 + 56
-    heading(out, 50, y + 24, "终端自我介绍", "NEOFETCH CARD", PINK, GREY)
-    out.append('<use href="#st" fill="%s" transform="translate(1128 %d) scale(1.8)" class="s"/>' % (PINK, y + 12))
-    top = y + 48
+    top = y
     rows = [
         ("Host", "University of Manchester"),
         ("Kernel", "Ai4Sci"),
@@ -278,12 +271,10 @@ def render(login, user, stats):
             '<text x="520" y="%s" font-size="18" xml:space="preserve" class="mz">'
             '<tspan fill="%s">%s</tspan><tspan fill="%s"> %s </tspan><tspan fill="%s">%s</tspan></text>'
             % (top + 96 + i * 29, PINK, escape(key), GREY, "." * (11 - len(key)), WHITE, escape(value)))
-    y = top + card_h
+    y = top + card_h + GAP
 
-    # ---- 3D calendar -------------------------------------------------------
-    y += 64
-    heading(out, 50, y, "3D 贡献日历", "3D CONTRIBUTION CALENDAR", PINK, GREY)
-    out.append(text(1150, y - 2, "%s contributions · last 52 weeks" % format(cal["totalContributions"], ","), 15, "mo", GREY, ' text-anchor="end"'))
+    # ---- contribution calendar ---------------------------------------------
+    out.append(text(1150, y + 14, "%s contributions · last 52 weeks" % format(cal["totalContributions"], ","), 15, "mo", GREY, ' text-anchor="end"'))
     base = y + 150
     peak = max([d["contributionCount"] for d in days] + [1])
     for dow in range(7):
@@ -299,14 +290,15 @@ def render(login, user, stats):
                 out.append('<rect x="%.1f" y="%.1f" width="13" height="4" fill="%s"/>' % (x, foot - h, PALE if n else "#5C2D3B"))
     y = base + 6 * 17 + 14
     out.append('<rect x="50" y="%d" width="1100" height="3" fill="%s"/>' % (y, PINK))
-    y += 44
+    y += 3 + GAP
 
     # ---- habits band -------------------------------------------------------
-    band = 286
+    band = 250
     out.append('<rect x="0" y="%d" width="1200" height="%d" fill="%s"/>' % (y, band, PINK))
-    heading(out, 50, y + 62, "提交习惯", "COMMIT HABITS", INK, INK)
-    out.append(text(1150, y + 60, "%s commits · public repos" % format(stats["commits"], ","), 15, "mo", INK, ' text-anchor="end"'))
-    floor = y + 222
+    out.append(text(50, y + 50, "BY HOUR", 15, "mo", INK, ' letter-spacing="1"'))
+    out.append(text(772, y + 50, "BY WEEKDAY", 15, "mo", INK, ' letter-spacing="1"'))
+    out.append(text(1150, y + 50, "%s commits · public repos" % format(stats["commits"], ","), 15, "mo", INK, ' text-anchor="end"'))
+    floor = y + 190
     top_hour = max(stats["hours"] + [1])
     for hr, n in enumerate(stats["hours"]):
         h = 4 + round(108 * n / top_hour)
@@ -318,12 +310,11 @@ def render(login, user, stats):
         h = 4 + round(108 * n / top_dow)
         out.append('<rect x="%d" y="%d" width="40" height="%d" fill="%s"/>' % (772 + i * 54, floor - h, h, INK))
         out.append(text(792 + i * 54, floor + 26, ("MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN")[i], 15, "mo", INK, ' text-anchor="middle"'))
-    y += band
+    y += band + GAP
 
-    # ---- row A: arcade | pixel stats ---------------------------------------
-    row_a = 404
-    out.append('<rect x="600" y="%d" width="600" height="%d" fill="%s"/>' % (y - 1, row_a + 1, PINK))
-    heading(out, 50, y + 62, "贡献格子小游戏", "ARCADE ×3", PINK, GREY)
+    # ---- row A: three strips | stats card ----------------------------------
+    row_a = 352
+    out.append('<rect x="612" y="%d" width="588" height="%d" fill="%s"/>' % (y, row_a, PINK))
     week_totals = [sum(d["contributionCount"] for d in w["contributionDays"]) for w in cal["weeks"][-24:]]
     top_week = max(week_totals + [1])
     shapes = [
@@ -332,7 +323,7 @@ def render(login, user, stats):
         ("SPACE SHOOTER", '<path d="M-4 0L-24 -9V9Z" fill="%s"/>' % WHITE),
     ]
     for s, (label, shape) in enumerate(shapes):
-        sy = y + 124 + s * 94
+        sy = y + 67 + s * 100
         out.append(text(50, sy, label, 15, "mo", PINK, ' letter-spacing="1"'))
         dur, x0 = 9 + s * 1.5, 114
         for i, total in enumerate(week_totals):
@@ -345,10 +336,9 @@ def render(login, user, stats):
                    'repeatCount="indefinite" values="%s 0;%s 0;%s 0" keyTimes="0;%.3f;1"/></g></g>'
                    % (sy + 23, shape, dur, x0, x0 + 25 * 18, x0 + 25 * 18, 25 / 26))
 
-    heading(out, 640, y + 62, "像素风数据卡", "PIXEL STATS", INK, INK)
-    px, py = 640, y + 92
-    out.append('<rect x="%d" y="%d" width="510" height="252" fill="%s"/>' % (px, py, INK))
-    out.append('<rect x="%d" y="%d" width="490" height="232" fill="none" stroke="%s" stroke-width="5"/>' % (px + 10, py + 10, WHITE))
+    px, py = 662, y + 50
+    out.append('<rect x="%d" y="%d" width="488" height="252" fill="%s"/>' % (px, py, INK))
+    out.append('<rect x="%d" y="%d" width="468" height="232" fill="none" stroke="%s" stroke-width="5"/>' % (px + 10, py + 10, WHITE))
     years = int(uptime(user["createdAt"]).split()[0])
     blocks = min(8, round(8 * active / 365 + 0.49)) if active else 0
     stats = [
@@ -364,26 +354,24 @@ def render(login, user, stats):
         out.append('<rect x="%d" y="%d" width="14" height="20" fill="%s" stroke="%s" stroke-width="2"/>'
                    % (px + 134 + i * 22, py + 192, PINK if i < blocks else INK, PINK))
     out.append(text(px + 324, py + 208, "%d days" % active, 19, "mo", PINK))
-    y += row_a
+    y += row_a + GAP
 
     # ---- row B: streak | stack ---------------------------------------------
-    row_b = 372
-    out.append('<rect x="0" y="%d" width="600" height="%d" fill="%s"/>' % (y, row_b, PINK))
-    heading(out, 50, y + 62, "连击与活跃曲线", "STREAK", INK, INK)
+    row_b = 340
+    out.append('<rect x="0" y="%d" width="604" height="%d" fill="%s"/>' % (y, row_b, PINK))
     boxes = [("年度贡献", cal["totalContributions"]), ("当前连击", current), ("最长连击", longest)]
     for i, (label, value) in enumerate(boxes):
         bx = 50 + i * 172
-        out.append('<rect x="%d" y="%d" width="160" height="92" fill="%s"/>' % (bx, y + 92, INK))
-        out.append(text(bx + 16, y + 124, label, 16, "zb", PINK))
-        out.append(text(bx + 16, y + 164, format(value, ","), 28, "mo", WHITE))
+        out.append('<rect x="%d" y="%d" width="160" height="92" fill="%s"/>' % (bx, y + 50, INK))
+        out.append(text(bx + 16, y + 82, label, 16, "zb", PINK))
+        out.append(text(bx + 16, y + 122, format(value, ","), 28, "mo", WHITE))
     last = [d["contributionCount"] for d in days[-31:]]
     top_day = max(last + [1])
-    pts = " ".join("%.1f,%.1f" % (52 + i * (500 / 30), y + 318 - 96 * c / top_day) for i, c in enumerate(last))
+    pts = " ".join("%.1f,%.1f" % (52 + i * (500 / 30), y + 276 - 96 * c / top_day) for i, c in enumerate(last))
     out.append('<polyline points="%s" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>' % (pts, INK))
-    out.append(text(554, y + 346, "LAST 31 DAYS", 15, "mo", INK, ' text-anchor="end" letter-spacing="1"'))
+    out.append(text(554, y + 304, "LAST 31 DAYS", 15, "mo", INK, ' text-anchor="end" letter-spacing="1"'))
 
-    heading(out, 640, y + 62, "技术栈与语言占比", "STACK", PINK, GREY)
-    tx, ty = 640, y + 92
+    tx, ty = 640, y + 50
     for i, name in enumerate(STACK):
         w = 26 + len(name) * 10.2
         if tx + w > 1150:
@@ -416,22 +404,26 @@ def render(login, user, stats):
             out.append(text(640, ly, escape(r["name"]), 16, "mo", WHITE))
             out.append('<use href="#st" fill="%s" transform="translate(%d %d) scale(0.7)"/>' % (PINK, 1118, ly - 6))
             out.append(text(1150, ly, format(r["stargazerCount"], ","), 16, "mo", WHITE, ' text-anchor="end"'))
-    y += row_b
+    y += row_b + GAP
+
+    # ---- now building --------------------------------------------------------
+    out.append(block(y, BUILDING))
+    y += 250 + GAP
 
     # ---- thanks band and footer strip ----------------------------------------
-    out.append('<rect x="0" y="%d" width="1200" height="97" fill="%s"/>' % (y - 1, PINK))
+    out.append('<rect x="0" y="%d" width="1200" height="96" fill="%s"/>' % (y, PINK))
     out.append(block(y, star(74, 48, 2.6, "k") + star(140, 48, 1.6, "d1 k")))
     out.append(text(190, y + 62, "谢谢来看 (๑•̀ㅂ•́)و✧", 38, "zh", INK))
     out.append(text(1150, y + 56, "THANKS FOR STOPPING BY", 18, "en", INK, ' text-anchor="end" letter-spacing="4"'))
     y += 96
-    out.append(text(50, y + 40, "updated %s UTC · drawn by scripts/dashboard.py" % today, 15, "mo", GREY, ' letter-spacing="1"'))
-    out.append(text(1150, y + 40, "#FF7CA2 / #000000", 15, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
-    height = y + 68
+    out.append(text(50, y + 44, "updated %s UTC" % today, 15, "mo", GREY, ' letter-spacing="1"'))
+    out.append(text(1150, y + 44, "#FF7CA2 / #000000", 15, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
+    height = y + 72
     out.append(petals(height))
 
     head = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" '
-        'aria-label="%s profile: introduction, current project, neofetch card, contribution calendar, commit habits, stats, streak and stack">' % (W, height, escape(login)),
+        'aria-label="%s profile: introduction, contribution calendar, commit habits, stats, streak, stack and current project">' % (W, height, escape(login)),
         "<style>"
         '.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}'
         '.zb{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:700}'
