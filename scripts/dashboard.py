@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Draw the profile dashboard (one SVG, rouge pink on ink black) from live GitHub data.
+"""Draw the whole profile page as one SVG poster (rouge pink on ink black) with live GitHub data.
 
 Usage: GH_TOKEN=... python3 scripts/dashboard.py dist/dashboard.svg [login]
 """
 import datetime
 import json
 import os
+import random
 import subprocess
 import sys
 import tempfile
@@ -25,6 +26,102 @@ ART = [
     "███████  ██████     ██    ██   ██",
 ]
 STAR = "M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"
+PETAL = "M0 12C-10 4-8-10-2.5-12L0-8.5 2.5-12C8-10 10 4 0 12Z"
+TICKER = "ZOYA HUO  ✦  UNIVERSITY OF MANCHESTER  ✦  您好，我是 ZOYA  ✦  PLOTS IN MM, NOT IN VIBES  ✦  AI4SCI × PINK × INK  ✦"
+TYPED = ["Hi, I'm Zoya  (not Soya)", "@ University of Manchester", "plots in mm, not in vibes", "currently: fighting Reviewer 2"]
+REPO_URL = "https://github.com/azusa-dom/zoyaplot"
+
+
+def star(x, y, k, cls):
+    return '<g transform="translate(%s %s) scale(%s)"><use href="#st" class="s %s"/></g>' % (x, y, k, cls)
+
+
+HERO = """<rect width="816" height="348" class="p"/>
+<text x="50" y="58" font-size="15" class="mo k">#FF7CA2</text>
+<text x="46" y="196" font-size="80" class="zh k">您好，我是 Zoya</text>
+<text x="50" y="240" font-size="17.5" letter-spacing="1.5" class="mo k">ZOYA HUO · UNIVERSITY OF MANCHESTER</text>
+<rect x="50" y="268" width="223" height="34" class="k"/>
+<text x="64" y="291" font-size="15" class="zb p">一点都不专业但全靠热爱发电</text>
+""" + star(752, 82, 3, "k") + star(786, 144, 1.4, "d1 k") + star(884, 70, 2.6, "d2 p") + """
+<text x="1150" y="58" font-size="15" text-anchor="end" class="mo p">#000000</text>
+<text x="856" y="196" font-size="36" class="zh p">Ai4Sci方向</text>
+<text x="856" y="291" font-size="15" class="mo g">RGB 255,124,162 / 0,0,0</text>"""
+
+WHOAMI = """<rect width="1200" height="400" class="p"/>
+<rect x="50" y="48" width="670" height="304" class="k"/>
+<rect x="50" y="48" width="670" height="48" class="p2"/>
+<circle cx="80" cy="72" r="7" class="k"/><circle cx="104" cy="72" r="7" class="k"/><circle cx="128" cy="72" r="7" class="k"/>
+<text x="385" y="79" font-size="18" text-anchor="middle" class="mo k">zoya@manchester: ~</text>
+<text x="86" y="138" font-size="21" class="mo p3">$ whoami</text><text x="86" y="166" font-size="24" class="mo p">Zoya Huo</text>
+<text x="86" y="200" font-size="21" class="mo p3">$ cat where.txt</text><text x="86" y="228" font-size="24" class="mo p">University of Manchester</text>
+<text x="86" y="262" font-size="21" class="mo p3">$ cat motto.txt</text><text x="86" y="290" font-size="24" class="mo p">plots in mm, not in vibes</text>
+<text x="86" y="324" font-size="21" class="mo p3">$ <tspan class="p">(｡･ω･｡)ﾉ♡</tspan></text><rect x="242" y="305" width="12" height="24" class="p bl"/>
+<text x="770" y="78" font-size="16" letter-spacing="4" class="mo k">PALETTE</text>
+<rect x="770" y="96" width="380" height="150" class="k"/>
+<rect x="774" y="100" width="184" height="142" class="p"/><text x="788" y="228" font-size="15" class="mo k">#FF7CA2</text><text x="978" y="228" font-size="15" class="mo p">#000000</text>
+<rect x="770" y="256" width="380" height="96" class="k"/>
+<rect x="774" y="260" width="121.3" height="88" class="p1"/><text x="788" y="332" font-size="15" class="mo k">#FFF0F5</text>
+<rect x="899.3" y="260" width="121.3" height="88" class="p2"/><text x="913" y="332" font-size="15" class="mo k">#FFD6E7</text>
+<rect x="1024.7" y="260" width="121.3" height="88" class="p3"/><text x="1038" y="332" font-size="15" class="mo k">#F9B8D0</text>
+""" + star(922, 134, 2.4, "k") + star(1112, 134, 2.4, "d2 p")
+
+BUILDING = """<rect x="860" y="-1" width="340" height="251" class="p"/>
+<text x="56" y="62" font-size="18" letter-spacing="3" class="mo p">NOW BUILDING</text>
+<text x="52" y="156" font-size="72" class="zh p">科研作图工具包</text>
+<text x="58" y="204" font-size="20" letter-spacing="5" class="en p">ZOYAPLOT · SCIENTIFIC FIGURE TOOLKIT</text>
+""" + star(790, 70, 3.4, "p") + star(742, 112, 1.5, "d2 p") + """
+<text x="900" y="96" font-size="24" letter-spacing="2" class="en k">PLOTS IN MM,</text>
+<text x="900" y="128" font-size="24" letter-spacing="2" class="en k">NOT IN VIBES</text>
+<path d="M902 196h86m-28-24 28 24-28 24" stroke="#000000" stroke-width="9" fill="none" stroke-linecap="square"/>
+<text x="1150" y="208" font-size="18" text-anchor="end" letter-spacing="3" class="mo k">OPEN REPO</text>
+""" + star(1140, 62, 2.6, "d1 k")
+
+
+def block(y, body):
+    return '<g transform="translate(0 %d)">%s</g>' % (y, body)
+
+
+def ticker():
+    copies = "".join('<text x="%d" y="35" font-size="19" textLength="1150" class="en p" xml:space="preserve">%s</text>'
+                     % (10 + i * 1180, escape(TICKER)) for i in range(3))
+    return ('<g><animateTransform attributeName="transform" type="translate" from="0 0" to="-1180 0" dur="22s" '
+            'repeatCount="indefinite"/>%s</g>' % copies)
+
+
+def typing():
+    out = []
+    for i, line in enumerate(TYPED):
+        w, t = len(line) * 16.2, i / len(TYPED)
+        x = 600 - w / 2
+        keys = "0;%.4f;%.4f;%.4f;%.4f;1" % (t, t + 0.095, t + 0.2, t + 0.24)
+        out.append('<clipPath id="ty%d"><rect x="%.1f" y="0" height="64" width="0"><animate attributeName="width" dur="16s" '
+                   'repeatCount="indefinite" keyTimes="%s" values="0;0;%.1f;%.1f;0;0"/></rect></clipPath>' % (i, x, keys, w, w))
+        out.append('<text x="%.1f" y="42" font-size="27" textLength="%.1f" clip-path="url(#ty%d)" class="mo p" xml:space="preserve">%s</text>'
+                   % (x, w, i, escape(line)))
+        out.append('<rect y="16" width="3" height="32" class="p" opacity="0"><animate attributeName="x" dur="16s" repeatCount="indefinite" '
+                   'keyTimes="%s" values="%.1f;%.1f;%.1f;%.1f;%.1f;%.1f"/><animate attributeName="opacity" dur="16s" repeatCount="indefinite" '
+                   'calcMode="discrete" keyTimes="0;%.4f;%.4f;1" values="0;1;0;0"/></rect>'
+                   % (keys, x, x, x + w + 4, x + w + 4, x, x, t, t + 0.25))
+    return "".join(out)
+
+
+def petals(height, count=42):
+    rnd = random.Random(20261215)
+    out = ['<g class="pt">']
+    for _ in range(count):
+        x = rnd.uniform(20, 1180)
+        drift = [x + rnd.uniform(-110, 110) for _ in range(3)]
+        dur = rnd.uniform(46, 68)
+        angle = rnd.randint(0, 359)
+        out.append(
+            '<g><animateTransform attributeName="transform" type="translate" dur="%.1fs" begin="-%.1fs" repeatCount="indefinite" '
+            'values="%.0f -30;%.0f %.0f;%.0f %.0f;%.0f %d"/><g transform="scale(%.2f)"><use href="#pt" fill="%s" opacity=".92">'
+            '<animateTransform attributeName="transform" type="rotate" from="%d" to="%d" dur="%.1fs" repeatCount="indefinite"/></use></g></g>'
+            % (dur, rnd.uniform(0, dur), x, drift[0], height / 3, drift[1], 2 * height / 3, drift[2], height + 30,
+               rnd.uniform(0.9, 1.5), rnd.choice(("#FFF0F5", "#FFD6E7", "#F9B8D0")),
+               angle, angle + rnd.choice((-1, 1)) * rnd.randint(360, 720), rnd.uniform(4.2, 7.4)))
+    out.append("</g>")
+    return "".join(out)
 
 QUERY = """
 query($login: String!) {
@@ -133,8 +230,15 @@ def render(login, user, stats):
     today = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d")
     out = []
 
+    # ---- intro: hero, ticker, typing line, whoami, now building --------------
+    out.append(block(0, HERO))
+    out.append(block(348, ticker()))
+    out.append(block(402, typing()))
+    out.append(block(466, WHOAMI))
+    out.append(block(866, BUILDING))
+
     # ---- neofetch ----------------------------------------------------------
-    y = 56
+    y = 1116 + 56
     heading(out, 50, y + 24, "终端自我介绍", "NEOFETCH CARD", PINK, GREY)
     out.append('<use href="#st" fill="%s" transform="translate(1128 %d) scale(1.8)" class="s"/>' % (PINK, y + 12))
     top = y + 48
@@ -314,25 +418,33 @@ def render(login, user, stats):
             out.append(text(1150, ly, format(r["stargazerCount"], ","), 16, "mo", WHITE, ' text-anchor="end"'))
     y += row_b
 
-    # ---- footer strip ------------------------------------------------------
+    # ---- thanks band and footer strip ----------------------------------------
+    out.append('<rect x="0" y="%d" width="1200" height="97" fill="%s"/>' % (y - 1, PINK))
+    out.append(block(y, star(74, 48, 2.6, "k") + star(140, 48, 1.6, "d1 k")))
+    out.append(text(190, y + 62, "谢谢来看 (๑•̀ㅂ•́)و✧", 38, "zh", INK))
+    out.append(text(1150, y + 56, "THANKS FOR STOPPING BY", 18, "en", INK, ' text-anchor="end" letter-spacing="4"'))
+    y += 96
     out.append(text(50, y + 40, "updated %s UTC · drawn by scripts/dashboard.py" % today, 15, "mo", GREY, ' letter-spacing="1"'))
     out.append(text(1150, y + 40, "#FF7CA2 / #000000", 15, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
     height = y + 68
+    out.append(petals(height))
 
     head = [
         '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" '
-        'aria-label="Profile dashboard for %s: neofetch card, contribution calendar, stats, streak and stack">' % (W, height, escape(login)),
+        'aria-label="%s profile: introduction, current project, neofetch card, contribution calendar, commit habits, stats, streak and stack">' % (W, height, escape(login)),
         "<style>"
         '.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}'
         '.zb{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:700}'
+        '.en{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}'
         '.mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:700}'
         '.mz{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"PingFang SC","Noto Sans SC","Microsoft YaHei",monospace;font-weight:600}'
-        ".s{animation:tw 2.8s ease-in-out infinite}"
+        ".p{fill:#FF7CA2}.k{fill:#000000}.p1{fill:#FFF0F5}.p2{fill:#FFD6E7}.p3{fill:#F9B8D0}.g{fill:#BDBDBD}"
+        ".s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}"
         ".bl{animation:bl 1.1s steps(1) infinite}"
         "@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}@keyframes bl{50%{opacity:0}}"
-        "@media (prefers-reduced-motion:reduce){.s,.bl{animation:none}}"
+        "@media (prefers-reduced-motion:reduce){.s,.bl{animation:none}.pt{display:none}}"
         "</style>",
-        '<defs><path id="st" d="%s"/></defs>' % STAR,
+        '<defs><path id="st" d="%s"/><path id="pt" d="%s"/></defs>' % (STAR, PETAL),
         '<rect width="%d" height="%d" fill="%s"/>' % (W, height, INK),
     ]
     return "\n".join(head + out + ["</svg>"]) + "\n"
