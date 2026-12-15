@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """Draw the whole profile page as one SVG poster (rouge pink on ink black) with live GitHub data.
 
-Usage: GH_TOKEN=... python3 scripts/dashboard.py dist/dashboard.svg [login]
+The poster is written whole (dashboard.svg) and as flush slices of the same drawing
+(page-top, card-zoyaplot, card-lit-flow, page-end) so each project card can carry its own link.
+
+Usage: GH_TOKEN=... python3 scripts/dashboard.py dist [login]
 """
 import datetime
 import json
@@ -76,6 +79,17 @@ BUILDING = """<rect x="860" width="340" height="250" class="p"/>
 <path d="M902 196h86m-28-24 28 24-28 24" stroke="#000000" stroke-width="9" fill="none" stroke-linecap="square"/>
 <text x="1150" y="208" font-size="18" text-anchor="end" letter-spacing="3" class="mo k">OPEN REPO</text>
 """ + star(1140, 62, 2.6, "d1 k")
+
+LITFLOW = """<rect width="340" height="250" class="p"/>
+<text x="50" y="96" font-size="24" letter-spacing="2" class="en k">ONE SOURCE</text>
+<text x="50" y="128" font-size="24" letter-spacing="2" class="en k">OF TRUTH</text>
+<path d="M52 196h86m-28-24 28 24-28 24" stroke="#000000" stroke-width="9" fill="none" stroke-linecap="square"/>
+<text x="300" y="208" font-size="18" text-anchor="end" letter-spacing="3" class="mo k">OPEN REPO</text>
+""" + star(290, 62, 2.6, "d1 k") + """
+<text x="396" y="62" font-size="18" letter-spacing="3" class="mo p">NOW BUILDING</text>
+<text x="392" y="156" font-size="72" class="zh p">文献流程工具包</text>
+<text x="398" y="204" font-size="20" letter-spacing="5" class="en p">ZOYA-LIT-FLOW · LITERATURE WORKFLOW</text>
+""" + star(1130, 70, 3.4, "p") + star(1082, 112, 1.5, "d2 p")
 
 
 def block(y, body):
@@ -407,8 +421,15 @@ def render(login, user, stats):
     y += row_b + GAP
 
     # ---- now building --------------------------------------------------------
+    cuts = [(len(out), y)]
     out.append(block(y, BUILDING))
-    y += 250 + GAP
+    y += 250
+    cuts.append((len(out), y))
+    y += GAP
+    out.append(block(y, LITFLOW))
+    y += 250
+    cuts.append((len(out), y))
+    y += GAP
 
     # ---- thanks band and footer strip ----------------------------------------
     out.append('<rect x="0" y="%d" width="1200" height="96" fill="%s"/>' % (y, PINK))
@@ -419,11 +440,8 @@ def render(login, user, stats):
     out.append(text(50, y + 44, "updated %s UTC" % today, 15, "mo", GREY, ' letter-spacing="1"'))
     out.append(text(1150, y + 44, "#FF7CA2 / #000000", 15, "mo", GREY, ' text-anchor="end" letter-spacing="1"'))
     height = y + 72
-    out.append(petals(height))
-
-    head = [
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" role="img" '
-        'aria-label="%s profile: introduction, contribution calendar, commit habits, stats, streak, stack and current project">' % (W, height, escape(login)),
+    fall = petals(height)
+    style = (
         "<style>"
         '.zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}'
         '.zb{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:700}'
@@ -435,22 +453,38 @@ def render(login, user, stats):
         ".bl{animation:bl 1.1s steps(1) infinite}"
         "@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}@keyframes bl{50%{opacity:0}}"
         "@media (prefers-reduced-motion:reduce){.s,.bl{animation:none}.pt{display:none}}"
-        "</style>",
-        '<defs><path id="st" d="%s"/><path id="pt" d="%s"/></defs>' % (STAR, PETAL),
-        '<rect width="%d" height="%d" fill="%s"/>' % (W, height, INK),
-    ]
-    return "\n".join(head + out + ["</svg>"]) + "\n"
+        "</style>"
+    )
+
+    def document(body, y0, y1, label):
+        head = [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 %d %d %d" role="img" aria-label="%s">' % (y0, W, y1 - y0, escape(label)),
+            style,
+            '<defs><path id="st" d="%s"/><path id="pt" d="%s"/></defs>' % (STAR, PETAL),
+            '<rect y="%d" width="%d" height="%d" fill="%s"/>' % (y0, W, y1 - y0, INK),
+        ]
+        return "\n".join(head + body + [fall, "</svg>"]) + "\n"
+
+    (i1, y1), (i2, y2), (i3, y3) = cuts
+    return {
+        "dashboard.svg": document(out, 0, height, "%s profile" % login),
+        "page-top.svg": document(out[:i1], 0, y1, "%s: introduction, contribution calendar, commit habits, stats, streak and stack" % login),
+        "card-zoyaplot.svg": document(out[i1:i2], y1, y2, "zoyaplot: scientific figure toolkit"),
+        "card-lit-flow.svg": document(out[i2:i3], y2, y3, "zoya-lit-flow: literature workflow"),
+        "page-end.svg": document(out[i3:], y3, height, "Thanks for stopping by"),
+    }
 
 
 def main():
-    target = sys.argv[1] if len(sys.argv) > 1 else "dist/dashboard.svg"
+    target = sys.argv[1] if len(sys.argv) > 1 else "dist"
     login = sys.argv[2] if len(sys.argv) > 2 else os.environ.get("GH_USER", "azusa-dom")
     user = graphql(login, os.environ["GH_TOKEN"])
     stats = repo_stats(user["repositories"]["nodes"])
-    os.makedirs(os.path.dirname(target) or ".", exist_ok=True)
-    with open(target, "w", encoding="utf-8") as fh:
-        fh.write(render(login, user, stats))
-    print("wrote", target)
+    os.makedirs(target, exist_ok=True)
+    for name, svg in render(login, user, stats).items():
+        with open(os.path.join(target, name), "w", encoding="utf-8") as fh:
+            fh.write(svg)
+        print("wrote", os.path.join(target, name))
 
 
 if __name__ == "__main__":
