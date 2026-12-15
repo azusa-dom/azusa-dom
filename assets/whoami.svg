@@ -1,33 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" role="img" aria-label="whoami: Zoya Huo. where: University of Manchester">
 <style>
 .zh{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:900}
+.zb{font-family:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif;font-weight:700}
 .en{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
-.hv{font-family:"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:900}
 .mo{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-weight:600}
-.p{fill:#FF7CA2}.k{fill:#000000}.p1{fill:#FFF0F5}.p2{fill:#FFD6E7}.p3{fill:#F9B8D0}
-.s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}.d3{animation-delay:2.1s}
-.bl{animation:bl 1.1s steps(1) infinite}.spin{animation:sp 26s linear infinite}
+.p{fill:#FF7CA2}.k{fill:#000000}.p1{fill:#FFF0F5}.p2{fill:#FFD6E7}.p3{fill:#F9B8D0}.g{fill:#BDBDBD}
+.s{animation:tw 2.8s ease-in-out infinite}.d1{animation-delay:.7s}.d2{animation-delay:1.4s}
+.bl{animation:bl 1.1s steps(1) infinite}
 @keyframes tw{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(.4) rotate(45deg)}}
-@keyframes bl{50%{opacity:0}}@keyframes sp{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.s,.bl,.spin{animation:none}}
+@keyframes bl{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s,.bl{animation:none}}
 </style>
-<defs>
-<path id="st" d="M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"/>
-<path id="pt" d="M0 12C-10 4-8-10-2.5-12L0-8.5 2.5-12C8-10 10 4 0 12Z"/>
-<path id="fp" d="M0 0C-11-6-9-20-3-24L0-20 3-24C9-20 11-6 0 0Z"/>
-</defs>
-<rect width="1200" height="400" rx="28" class="p1"/>
-<rect x="6" y="6" width="1188" height="388" rx="24" fill="none" stroke="#F9B8D0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
-<g><animateTransform attributeName="transform" type="translate" dur="12.8s" begin="-10.2s" repeatCount="indefinite" values="198 -30;286 200;163 430"/><g transform="scale(0.99)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="182" to="-275" dur="4.1s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="15.4s" begin="-3.6s" repeatCount="indefinite" values="1119 -30;1049 200;1147 430"/><g transform="scale(1.01)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="157" to="718" dur="7.1s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="14.6s" begin="-13.6s" repeatCount="indefinite" values="41 -30;104 200;16 430"/><g transform="scale(1.38)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="56" to="-66" dur="8.0s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="12.2s" begin="-8.1s" repeatCount="indefinite" values="23 -30;75 200;3 430"/><g transform="scale(0.94)"><use href="#pt" class="p3" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="312" to="-275" dur="5.0s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="10.0s" begin="-8.3s" repeatCount="indefinite" values="1163 -30;1060 200;1204 430"/><g transform="scale(1.23)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="123" to="413" dur="5.5s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="17.0s" begin="-0.5s" repeatCount="indefinite" values="1145 -30;1221 200;1115 430"/><g transform="scale(1.15)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="57" to="618" dur="4.0s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="13.6s" begin="-13.3s" repeatCount="indefinite" values="84 -30;2 200;117 430"/><g transform="scale(1.09)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="65" to="421" dur="8.2s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="11.0s" begin="-10.1s" repeatCount="indefinite" values="399 -30;492 200;362 430"/><g transform="scale(0.95)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="280" to="-225" dur="7.4s" repeatCount="indefinite"/></use></g></g><g><animateTransform attributeName="transform" type="translate" dur="16.3s" begin="-12.1s" repeatCount="indefinite" values="1078 -30;1186 200;1036 430"/><g transform="scale(0.95)"><use href="#pt" class="p2" opacity=".92"><animateTransform attributeName="transform" type="rotate" from="318" to="537" dur="7.3s" repeatCount="indefinite"/></use></g></g>
-<rect x="60" y="48" width="660" height="304" rx="18" class="k"/>
-<path d="M60 96V66a18 18 0 0 1 18-18h624a18 18 0 0 1 18 18v30Z" class="p"/>
-<circle cx="90" cy="72" r="7" class="k"/><circle cx="114" cy="72" r="7" class="k"/><circle cx="138" cy="72" r="7" class="k"/>
-<text x="390" y="79" font-size="18" text-anchor="middle" class="mo k">zoya@manchester: ~</text>
-<text x="96" y="138" font-size="21" class="mo p3">$ whoami</text><text x="96" y="166" font-size="24" class="mo p">Zoya Huo</text><text x="96" y="200" font-size="21" class="mo p3">$ cat where.txt</text><text x="96" y="228" font-size="24" class="mo p">University of Manchester</text><text x="96" y="262" font-size="21" class="mo p3">$ cat motto.txt</text><text x="96" y="290" font-size="24" class="mo p">plots in mm, not in vibes</text>
-<text x="96" y="324" font-size="21" class="mo p3">$ <tspan class="p">(｡･ω･｡)ﾉ♡</tspan></text><rect x="252" y="305" width="12" height="24" class="p bl"/>
+<defs><path id="st" d="M0-10Q1.6-1.6 10 0Q1.6 1.6 0 10Q-1.6 1.6-10 0Q-1.6-1.6 0-10Z"/></defs>
+<rect width="1200" height="400" class="p"/>
+<rect x="50" y="48" width="670" height="304" class="k"/>
+<rect x="50" y="48" width="670" height="48" class="p2"/>
+<circle cx="80" cy="72" r="7" class="k"/><circle cx="104" cy="72" r="7" class="k"/><circle cx="128" cy="72" r="7" class="k"/>
+<text x="385" y="79" font-size="18" text-anchor="middle" class="mo k">zoya@manchester: ~</text>
+<text x="86" y="138" font-size="21" class="mo p3">$ whoami</text><text x="86" y="166" font-size="24" class="mo p">Zoya Huo</text><text x="86" y="200" font-size="21" class="mo p3">$ cat where.txt</text><text x="86" y="228" font-size="24" class="mo p">University of Manchester</text><text x="86" y="262" font-size="21" class="mo p3">$ cat motto.txt</text><text x="86" y="290" font-size="24" class="mo p">plots in mm, not in vibes</text>
+<text x="86" y="324" font-size="21" class="mo p3">$ <tspan class="p">(｡･ω･｡)ﾉ♡</tspan></text><rect x="242" y="305" width="12" height="24" class="p bl"/>
 <text x="770" y="78" font-size="16" letter-spacing="4" class="mo k">PALETTE</text>
-<rect x="770" y="96" width="180" height="150" class="p"/><text x="784" y="230" font-size="15" class="mo k">#FF7CA2</text><rect x="960" y="96" width="180" height="150" class="k"/><text x="974" y="230" font-size="15" class="mo p">#000000</text>
-<rect x="770" y="256" width="370" height="96" class="k"/>
-<rect x="774" y="260" width="118" height="88" class="p1"/><text x="788" y="332" font-size="15" class="mo k">#FFF0F5</text><rect x="896" y="260" width="118" height="88" class="p2"/><text x="910" y="332" font-size="15" class="mo k">#FFD6E7</text><rect x="1018" y="260" width="118" height="88" class="p3"/><text x="1032" y="332" font-size="15" class="mo k">#F9B8D0</text>
-<g transform="translate(920 128) scale(2.4)"><use href="#st" class="s  k"/></g><g transform="translate(1110 128) scale(2.4)"><use href="#st" class="s d2 p"/></g><g transform="translate(1140 60) scale(1.25)"><g class="spin"><use href="#fp" class="p3" transform="rotate(0)"/><use href="#fp" class="p3" transform="rotate(72)"/><use href="#fp" class="p3" transform="rotate(144)"/><use href="#fp" class="p3" transform="rotate(216)"/><use href="#fp" class="p3" transform="rotate(288)"/><circle r="4.2" class="p"/></g></g>
+<rect x="770" y="96" width="380" height="150" class="k"/>
+<rect x="774" y="100" width="184" height="142" class="p"/><text x="788" y="228" font-size="15" class="mo k">#FF7CA2</text><text x="978" y="228" font-size="15" class="mo p">#000000</text>
+<rect x="770" y="256" width="380" height="96" class="k"/>
+<rect x="774" y="260" width="121.3" height="88" class="p1"/><text x="788" y="332" font-size="15" class="mo k">#FFF0F5</text><rect x="899.3" y="260" width="121.3" height="88" class="p2"/><text x="913" y="332" font-size="15" class="mo k">#FFD6E7</text><rect x="1024.7" y="260" width="121.3" height="88" class="p3"/><text x="1038" y="332" font-size="15" class="mo k">#F9B8D0</text>
+<g transform="translate(922 134) scale(2.4)"><use href="#st" class="s k"/></g><g transform="translate(1112 134) scale(2.4)"><use href="#st" class="s d2 p"/></g>
 </svg>

@@ -140,7 +140,7 @@ def render(login, user, stats):
     top = y + 48
     rows = [
         ("Host", "University of Manchester"),
-        ("Kernel", "AI4Sci"),
+        ("Kernel", "Ai4Sci"),
         ("Shell", "Python · LaTeX"),
         ("Motto", "一点都不专业但全靠热爱发电"),
         ("Repos", "%d public" % repos["totalCount"]),
@@ -228,7 +228,7 @@ def render(login, user, stats):
         ("SPACE SHOOTER", '<path d="M-4 0L-24 -9V9Z" fill="%s"/>' % WHITE),
     ]
     for s, (label, shape) in enumerate(shapes):
-        sy = y + 112 + s * 78
+        sy = y + 124 + s * 94
         out.append(text(50, sy, label, 15, "mo", PINK, ' letter-spacing="1"'))
         dur, x0 = 9 + s * 1.5, 114
         for i, total in enumerate(week_totals):
@@ -240,7 +240,6 @@ def render(login, user, stats):
         out.append('<g transform="translate(0 %s)"><g>%s<animateTransform attributeName="transform" type="translate" dur="%ss" '
                    'repeatCount="indefinite" values="%s 0;%s 0;%s 0" keyTimes="0;%.3f;1"/></g></g>'
                    % (sy + 23, shape, dur, x0, x0 + 25 * 18, x0 + 25 * 18, 25 / 26))
-    out.append(text(50, y + row_a - 44, "蛇、吃豆人、太空战机轮流清空最近 24 周。", 17, "zb", WHITE))
 
     heading(out, 640, y + 62, "像素风数据卡", "PIXEL STATS", INK, INK)
     px, py = 640, y + 92
